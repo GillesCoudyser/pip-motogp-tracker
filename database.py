@@ -7,6 +7,14 @@ CREATE TABLE IF NOT EXISTS rider (
     name TEXT NOT NULL,
     team TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS race_result (
+    id         INTEGER PRIMARY KEY,
+    rider_id   INTEGER NOT NULL REFERENCES rider(id),
+    grand_prix TEXT NOT NULL,
+    position   INTEGER NOT NULL CHECK (position >= 1),
+    points     INTEGER NOT NULL CHECK (points >= 0)
+);
 """
 
 

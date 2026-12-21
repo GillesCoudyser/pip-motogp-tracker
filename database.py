@@ -51,5 +51,21 @@ class MotoGPTracker:
             raise RiderNotFoundError(f"There is no rider {rider_id}.")
         return Rider(*row)
 
+    def add_race_result(self, rider_id, grand_prix, position, points):
+        """Save a race result for an existing rider."""
+        self.get_rider(rider_id)
+        with self._connection:
+            self._connection.execute(
+                "INSERT INTO race_result (rider_id, grand_prix, position, points) "
+                "VALUES (?, ?, ?, ?)",
+                (rider_id, grand_prix, position, points))
+
+    def get_race_results(self, rider_id):
+        """Return a rider's results in the order they were added."""
+        self.get_rider(rider_id)
+        return self._connection.execute(
+            "SELECT grand_prix, position, points FROM race_result "
+            "WHERE rider_id = ? ORDER BY id", (rider_id,)).fetchall()
+
     def close(self):
         self._connection.close()

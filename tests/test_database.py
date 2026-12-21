@@ -29,3 +29,45 @@ def test_find_riders_by_id(tracker):
     second = tracker.add_rider("Fabio Quartararo", "Honda")
     assert tracker.get_rider(first.id) == first
     assert tracker.get_rider(second.id) == second
+
+
+def test_add_and_get_race_results(tracker):
+    marco = tracker.add_rider("Marco Bezzecchi", "Aprilia")
+    fabio = tracker.add_rider("Fabio Quartararo", "Honda")
+
+    tracker.add_race_result(marco.id, "Spanish GP", 1, 25)
+    tracker.add_race_result(fabio.id, "Spanish GP", 16, 0)
+    tracker.add_race_result(marco.id, "Italian GP", 2, 20)
+
+    assert tracker.get_race_results(marco.id) == [
+        ("Spanish GP", 1, 25),
+        ("Italian GP", 2, 20)
+    ]
+    assert tracker.get_race_results(fabio.id) == [("Spanish GP", 16, 0)]
+
+
+def test_rider_without_race_results(tracker):
+    rider = tracker.add_rider("Marco Bezzecchi", "Aprilia")
+    assert tracker.get_race_results(rider.id) == []
+
+
+def test_add_race_result_for_unknown_rider(tracker):
+    with pytest.raises(RiderNotFoundError):
+        tracker.add_race_result(99, "Spanish GP", 1, 25)
+
+
+def test_get_race_results_for_unknown_rider(tracker):
+    with pytest.raises(RiderNotFoundError):
+        tracker.get_race_results(99)
+
+
+def test_position_cannot_be_zero(tracker):
+    rider = tracker.add_rider("Marco Bezzecchi", "Aprilia")
+    with pytest.raises(sqlite3.IntegrityError):
+        tracker.add_race_result(rider.id, "Spanish GP", 0, 0)
+
+
+def test_points_cannot_be_negative(tracker):
+    rider = tracker.add_rider("Fabio Quartararo", "Honda")
+    with pytest.raises(sqlite3.IntegrityError):
+        tracker.add_race_result(rider.id, "Spanish GP", 16, -1)

@@ -31,6 +31,18 @@ def test_find_riders_by_id(tracker):
     assert tracker.get_rider(second.id) == second
 
 
+def test_get_rider_by_name(tracker):
+    tracker.add_rider("Marco Bezzecchi", "Aprilia Racing")
+    rider = tracker.add_rider("Raúl Fernández", "Trackhouse MotoGP Team")
+    assert tracker.get_rider_by_name("Raúl Fernández") == rider
+
+
+def test_unknown_rider_name(tracker):
+    tracker.add_rider("Marco Bezzecchi", "Aprilia Racing")
+    with pytest.raises(RiderNotFoundError):
+        tracker.get_rider_by_name("Unknown Rider")
+
+
 def test_add_and_get_race_results(tracker):
     marco = tracker.add_rider("Marco Bezzecchi", "Aprilia")
     fabio = tracker.add_rider("Fabio Quartararo", "Honda")

@@ -55,6 +55,14 @@ class MotoGPTracker:
             raise RiderNotFoundError(f"There is no rider {rider_id}.")
         return Rider(*row)
 
+    def get_rider_by_name(self, name):
+        """Find a rider by full name or raise RiderNotFoundError."""
+        row = self._connection.execute(
+            "SELECT id, name, team FROM rider WHERE name = ?", (name,)).fetchone()
+        if row is None:
+            raise RiderNotFoundError(f"There is no rider named {name}.")
+        return Rider(*row)
+
     def add_race_result(self, rider_id, grand_prix, position, points):
         """Save a race result for an existing rider."""
         self.get_rider(rider_id)

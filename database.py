@@ -35,6 +35,10 @@ class MotoGPTracker:
         self._connection.execute("PRAGMA foreign_keys = ON")
         self._connection.executescript(SCHEMA)
 
+    def has_riders(self):
+        row = self._connection.execute("SELECT id FROM rider").fetchone()
+        return row is not None
+
     def add_rider(self, name, team):
         """Save a rider and return it with its new id."""
         with self._connection:

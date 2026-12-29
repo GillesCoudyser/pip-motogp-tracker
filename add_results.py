@@ -1,7 +1,8 @@
 import sqlite3
 
-from database import MotoGPTracker, RiderNotFoundError
 from main import HERE, load_settings
+from motogp_tracker.database import MotoGPTracker
+from motogp_tracker.models import RiderNotFoundError
 
 
 EXTRA_RIDERS = [

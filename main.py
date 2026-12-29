@@ -3,7 +3,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from database import MotoGPTracker
+from motogp_tracker.database import MotoGPTracker
 
 
 HERE = Path(__file__).parent

@@ -2,7 +2,8 @@ import sqlite3
 
 import pytest
 
-from database import MotoGPTracker, RiderNotFoundError
+from motogp_tracker.database import MotoGPTracker
+from motogp_tracker.models import RiderNotFoundError
 
 
 @pytest.fixture

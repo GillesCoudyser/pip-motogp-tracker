@@ -1,7 +1,7 @@
 import sqlite3
 
-from database import MotoGPTracker
 from main import HERE, load_settings
+from motogp_tracker.database import MotoGPTracker
 
 
 RIDERS = [

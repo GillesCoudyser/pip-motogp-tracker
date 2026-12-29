@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from motogp_tracker.models import Rider, RiderNotFoundError
 
 
 SCHEMA = """
@@ -16,17 +16,6 @@ CREATE TABLE IF NOT EXISTS race_result (
     points     INTEGER NOT NULL CHECK (points >= 0)
 );
 """
-
-
-class RiderNotFoundError(Exception):
-    """Raised when a rider id is not in the database."""
-
-
-@dataclass
-class Rider:
-    id: int
-    name: str
-    team: str
 
 
 class MotoGPTracker:

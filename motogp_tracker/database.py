@@ -68,5 +68,15 @@ class MotoGPTracker:
             "SELECT grand_prix, position, points FROM race_result "
             "WHERE rider_id = ? ORDER BY id", (rider_id,)).fetchall()
 
+    def get_standings(self):
+        """Return riders ordered by total Grand Prix points."""
+        return self._connection.execute("""
+            SELECT rider.name, rider.team, COUNT(race_result.points) AS total_points
+            FROM rider
+            JOIN race_result ON rider.id = race_result.rider_id
+            GROUP BY rider.id
+            ORDER BY total_points DESC, rider.name ASC
+        """).fetchall()
+
     def close(self):
         self._connection.close()

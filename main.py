@@ -3,6 +3,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from motogp_tracker.cli import run
 from motogp_tracker.database import MotoGPTracker
 
 
@@ -24,7 +25,7 @@ def main():
     database = HERE / settings["database"]
     tracker = MotoGPTracker(sqlite3.connect(database))
     try:
-        print(f"Database ready: {database.name}")
+        run(tracker)
     finally:
         tracker.close()
 

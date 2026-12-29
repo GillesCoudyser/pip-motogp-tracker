@@ -74,6 +74,31 @@ def test_get_race_results_for_unknown_rider(tracker):
         tracker.get_race_results(99)
 
 
+def test_standings_add_points_and_sort_highest_first(tracker):
+    marc = tracker.add_rider("Marc Márquez", "Ducati")
+    marco = tracker.add_rider("Marco Bezzecchi", "Aprilia")
+    tracker.add_race_result(marc.id, "Spanish GP", 1, 25)
+    tracker.add_race_result(marco.id, "Spanish GP", 2, 20)
+    tracker.add_race_result(marco.id, "Italian GP", 3, 16)
+
+    assert tracker.get_standings() == [
+        ("Marco Bezzecchi", "Aprilia", 36),
+        ("Marc Márquez", "Ducati", 25)
+    ]
+
+
+def test_standings_sort_equal_points_by_name(tracker):
+    jack = tracker.add_rider("Jack Miller", "Yamaha")
+    brad = tracker.add_rider("Brad Binder", "KTM")
+    tracker.add_race_result(jack.id, "Spanish GP", 16, 0)
+    tracker.add_race_result(brad.id, "Spanish GP", 17, 0)
+
+    assert tracker.get_standings() == [
+        ("Brad Binder", "KTM", 0),
+        ("Jack Miller", "Yamaha", 0)
+    ]
+
+
 def test_position_cannot_be_zero(tracker):
     rider = tracker.add_rider("Marco Bezzecchi", "Aprilia")
     with pytest.raises(sqlite3.IntegrityError):

@@ -20,6 +20,15 @@ def test_add_and_get_rider(tracker):
     assert found.team == "Aprilia"
 
 
+def test_get_all_riders_in_id_order(tracker):
+    marco = tracker.add_rider("Marco Bezzecchi", "Aprilia Racing")
+    fabio = tracker.add_rider("Fabio Quartararo", "Yamaha")
+    assert tracker.get_all_riders() == [
+        (marco.id, marco.name, marco.team),
+        (fabio.id, fabio.name, fabio.team)
+    ]
+
+
 def test_unknown_rider(tracker):
     with pytest.raises(RiderNotFoundError):
         tracker.get_rider(99)

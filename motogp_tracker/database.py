@@ -36,6 +36,11 @@ class MotoGPTracker:
                 (name, team))
         return Rider(cursor.lastrowid, name, team)
 
+    def get_all_riders(self):
+        """Return all riders in ID order."""
+        return self._connection.execute(
+            "SELECT id, name, team FROM rider ORDER BY id").fetchall()
+
     def get_rider(self, rider_id):
         """Find a rider by id or raise RiderNotFoundError."""
         row = self._connection.execute(

@@ -1,7 +1,11 @@
+from motogp_tracker.models import RiderNotFoundError
+
+
 def show_menu():
     print("\nMotoGP Results Tracker")
     print("1. Show Grand Prix standings")
     print("2. Show all riders")
+    print("3. Show results for a rider")
     print("0. Exit")
 
 
@@ -27,6 +31,27 @@ def show_riders(tracker):
         print(f"{rider_id} - {name} - {team}")
 
 
+def show_rider_results(tracker):
+    try:
+        rider_id = int(input("Enter rider ID: "))
+        rider = tracker.get_rider(rider_id)
+    except (ValueError, OverflowError):
+        print("Enter a valid whole number for the rider ID.")
+        return
+    except RiderNotFoundError as error:
+        print(error)
+        return
+
+    print(f"\nResults for {rider.name}")
+    results = tracker.get_race_results(rider_id)
+    if not results:
+        print("No race results yet.")
+        return
+
+    for grand_prix, position, points in results:
+        print(f"{grand_prix} - Position: {position} - Points: {points}")
+
+
 def run(tracker):
     while True:
         show_menu()
@@ -36,6 +61,8 @@ def run(tracker):
             show_standings(tracker)
         elif choice == "2":
             show_riders(tracker)
+        elif choice == "3":
+            show_rider_results(tracker)
         elif choice == "0":
             break
         else:

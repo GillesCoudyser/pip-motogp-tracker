@@ -83,6 +83,23 @@ def test_get_race_results_for_unknown_rider(tracker):
         tracker.get_race_results(99)
 
 
+def test_grand_prix_results_in_finishing_order(tracker):
+    pedro = tracker.add_rider("Pedro Acosta", "KTM")
+    marco = tracker.add_rider("Marco Bezzecchi", "Aprilia")
+    tracker.add_race_result(pedro.id, "Thailand GP", 2, 20)
+    tracker.add_race_result(marco.id, "Brazil GP", 1, 25)
+    tracker.add_race_result(marco.id, "Thailand GP", 1, 25)
+
+    assert tracker.get_grand_prix_results("thailand gp") == [
+        ("Marco Bezzecchi", 1, 25),
+        ("Pedro Acosta", 2, 20)
+    ]
+
+
+def test_unknown_grand_prix(tracker):
+    assert tracker.get_grand_prix_results("Unknown GP") == []
+
+
 def test_standings_add_points_and_sort_highest_first(tracker):
     marc = tracker.add_rider("Marc Márquez", "Ducati")
     marco = tracker.add_rider("Marco Bezzecchi", "Aprilia")

@@ -6,6 +6,7 @@ def show_menu():
     print("1. Show Grand Prix standings")
     print("2. Show all riders")
     print("3. Show results for a rider")
+    print("4. Show results for a Grand Prix")
     print("0. Exit")
 
 
@@ -52,6 +53,18 @@ def show_rider_results(tracker):
         print(f"{grand_prix} - Position: {position} - Points: {points}")
 
 
+def show_grand_prix_results(tracker):
+    grand_prix = input("Enter Grand Prix (e.g. Thailand GP): ").strip()
+    results = tracker.get_grand_prix_results(grand_prix)
+    if not results:
+        print("No results found for that Grand Prix.")
+        return
+
+    print(f"\nResults for {grand_prix}")
+    for name, position, points in results:
+        print(f"{position} - {name} - {points} points")
+
+
 def run(tracker):
     while True:
         show_menu()
@@ -63,6 +76,8 @@ def run(tracker):
             show_riders(tracker)
         elif choice == "3":
             show_rider_results(tracker)
+        elif choice == "4":
+            show_grand_prix_results(tracker)
         elif choice == "0":
             break
         else:

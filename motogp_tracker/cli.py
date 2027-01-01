@@ -1,4 +1,7 @@
+from pathlib import Path
+
 from motogp_tracker.models import RiderNotFoundError
+from motogp_tracker.reports import write_standings
 
 
 def show_menu():
@@ -9,6 +12,7 @@ def show_menu():
     print("4. Show results for a Grand Prix")
     print("5. Add a rider")
     print("6. Add a race result")
+    print("7. Export Grand Prix standings to CSV")
     print("0. Exit")
 
 
@@ -130,6 +134,21 @@ def add_race_result(tracker):
     print(f"Added a result for {rider.name} at the {grand_prix}.")
 
 
+def export_standings(tracker):
+    standings = tracker.get_standings()
+    if not standings:
+        print("No race results to export.")
+        return
+
+    path = Path(__file__).parent.parent / "standings.csv"
+    try:
+        write_standings(path, standings)
+    except OSError as error:
+        print(f"Could not save the standings: {error}")
+        return
+    print(f"Standings saved to {path}")
+
+
 def run(tracker):
     while True:
         show_menu()
@@ -147,6 +166,8 @@ def run(tracker):
             add_rider(tracker)
         elif choice == "6":
             add_race_result(tracker)
+        elif choice == "7":
+            export_standings(tracker)
         elif choice == "0":
             break
         else:

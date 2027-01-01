@@ -2,3 +2,4 @@
 __pycache__/
 settings.json
 *.db
+/standings.csv

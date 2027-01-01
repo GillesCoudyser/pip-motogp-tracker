@@ -8,6 +8,7 @@ def show_menu():
     print("3. Show results for a rider")
     print("4. Show results for a Grand Prix")
     print("5. Add a rider")
+    print("6. Add a race result")
     print("0. Exit")
 
 
@@ -33,19 +34,23 @@ def show_riders(tracker):
         print(f"{rider_id} - {name} - {team}")
 
 
-def show_rider_results(tracker):
+def ask_rider(tracker):
     try:
         rider_id = int(input("Enter rider ID: "))
-        rider = tracker.get_rider(rider_id)
+        return tracker.get_rider(rider_id)
     except (ValueError, OverflowError):
         print("Enter a valid whole number for the rider ID.")
-        return
     except RiderNotFoundError as error:
         print(error)
+
+
+def show_rider_results(tracker):
+    rider = ask_rider(tracker)
+    if rider is None:
         return
 
     print(f"\nResults for {rider.name}")
-    results = tracker.get_race_results(rider_id)
+    results = tracker.get_race_results(rider.id)
     if not results:
         print("No race results yet.")
         return
@@ -86,6 +91,45 @@ def add_rider(tracker):
     print(f"Added {rider.name} with ID {rider.id}.")
 
 
+def add_race_result(tracker):
+    rider = ask_rider(tracker)
+    if rider is None:
+        return
+
+    grand_prix = input("Enter Grand Prix (e.g. Thailand GP): ").strip()
+    if not grand_prix:
+        print("Grand Prix cannot be empty.")
+        return
+
+    for race, position, points in tracker.get_race_results(rider.id):
+        if race.casefold() == grand_prix.casefold():
+            print(f"{rider.name} already has a result for {race}.")
+            return
+
+    try:
+        position = int(input("Enter finishing position: "))
+        points = int(input("Enter points: "))
+    except ValueError:
+        print("Position and points must be whole numbers.")
+        return
+
+    if position < 1 or points < 0:
+        print("Position must be at least 1 and points cannot be negative.")
+        return
+
+    for name, place, score in tracker.get_grand_prix_results(grand_prix):
+        if place == position:
+            print(f"{name} already finished in position {position}.")
+            return
+
+    try:
+        tracker.add_race_result(rider.id, grand_prix, position, points)
+    except OverflowError:
+        print("Position or points is too large to save.")
+        return
+    print(f"Added a result for {rider.name} at the {grand_prix}.")
+
+
 def run(tracker):
     while True:
         show_menu()
@@ -101,6 +145,8 @@ def run(tracker):
             show_grand_prix_results(tracker)
         elif choice == "5":
             add_rider(tracker)
+        elif choice == "6":
+            add_race_result(tracker)
         elif choice == "0":
             break
         else:

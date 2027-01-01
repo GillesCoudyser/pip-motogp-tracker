@@ -7,6 +7,7 @@ def show_menu():
     print("2. Show all riders")
     print("3. Show results for a rider")
     print("4. Show results for a Grand Prix")
+    print("5. Add a rider")
     print("0. Exit")
 
 
@@ -65,6 +66,26 @@ def show_grand_prix_results(tracker):
         print(f"{position} - {name} - {points} points")
 
 
+def add_rider(tracker):
+    name = input("Enter rider name: ").strip()
+    if not name:
+        print("Rider name cannot be empty.")
+        return
+
+    for rider_id, rider_name, team in tracker.get_all_riders():
+        if name.casefold() == rider_name.casefold():
+            print(f"{rider_name} already exists with ID {rider_id}.")
+            return
+
+    team = input("Enter team: ").strip()
+    if not team:
+        print("Team cannot be empty.")
+        return
+
+    rider = tracker.add_rider(name, team)
+    print(f"Added {rider.name} with ID {rider.id}.")
+
+
 def run(tracker):
     while True:
         show_menu()
@@ -78,6 +99,8 @@ def run(tracker):
             show_rider_results(tracker)
         elif choice == "4":
             show_grand_prix_results(tracker)
+        elif choice == "5":
+            add_rider(tracker)
         elif choice == "0":
             break
         else:
